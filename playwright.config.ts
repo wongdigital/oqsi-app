@@ -25,10 +25,12 @@ export default defineConfig({
       url: appURL,
       reuseExistingServer: false,
       env: {
+        // Exercise the app default, not an inherited local model override.
+        OPENAI_MODEL: "",
+        OPENAI_TEMPERATURE: "",
         OPENAI_API_KEY: "oqsi-test-placeholder",
         OPENAI_API_BASE: "http://127.0.0.1:38472/v1",
         OPENAI_BASE_URL: "http://127.0.0.1:38472/v1",
-        OPENAI_MODEL: "gpt-4.1-mini",
         BUNNY_API_KEY: "",
         BUNNY_LIBRARY_ID: "",
         BUNNY_PULL_ZONE: "",

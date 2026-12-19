@@ -15,7 +15,12 @@ createServer(async (req, res) => {
   try {
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
-    const { messages, model } = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    const { messages, model, reasoning_effort, temperature, seed } = JSON.parse(
+      Buffer.concat(chunks).toString("utf8"),
+    );
+    if (model !== "gpt-6-luna" || reasoning_effort !== "none" || temperature !== 0.8 || seed !== undefined) {
+      return json(res, 400, { error: "Expected the default Luna model with reasoning off, temperature 0.8 and no seed" });
+    }
     const userPrompt = messages.findLast((message) => message.role === "user")?.content;
     const category = /Focus on the category: ([a-z_]+)/.exec(userPrompt)?.[1];
 
