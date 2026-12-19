@@ -31,7 +31,7 @@ Note: This project uses pnpm as the preferred package manager based on the prese
   - `src/lib/light-switch-store.ts` - Theme/lighting state
 
 ### API Integration
-- **OpenAI**: Uses LangChain with gpt-4o-mini for fact generation (`src/app/api/generate-facts/route.ts`)
+- **OpenAI**: Uses LangChain with gpt-6-luna by default for fact generation (`src/app/api/generate-facts/route.ts`)
 - **BunnyCDN**: Video streaming integration (`src/app/api/bunny/videos/route.ts`)
 
 ### UI Architecture
@@ -43,7 +43,7 @@ Note: This project uses pnpm as the preferred package manager based on the prese
 ## Environment Variables
 
 Required environment variables (see `.env.example`):
-- OpenAI API configuration (standard or Azure)
+- Server-side OpenAI API configuration
 - BunnyCDN configuration for video streaming
 - Google Analytics measurement ID
 

@@ -65,7 +65,7 @@ pnpm build
 pnpm test:e2e
 ```
 
-Playwright starts the production build and a local fake model. The browser test
+Playwright starts the production build and a local fake model that checks the Luna request parameters. The browser test
 walks through the questionnaire, verifies that the app's real API returns the
 fixture facts through LangChain and Zod using the five selected answers, checks
 rendered results, and confirms a PNG download. It also checks that direct results
@@ -94,7 +94,7 @@ The application requires several environment variables to be set in `.env.local`
 
 **OpenAI Configuration** (Server-side only - do NOT use `NEXT_PUBLIC_` prefix):
 - `OPENAI_API_KEY` - Your OpenAI API key
-- `OPENAI_MODEL` - Model name (default: "gpt-4o-mini")
+- `OPENAI_MODEL` - Model name (default: "gpt-6-luna", with reasoning off)
 - `OPENAI_TEMPERATURE` - Temperature setting (default: 0.8)
 
 **Bunny.net Configuration** (Server-side only - do NOT use `NEXT_PUBLIC_` prefix):

@@ -1,7 +1,6 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 import { ChatOpenAI } from "@langchain/openai";
-// import { AzureChatOpenAI } from "@langchain/openai";
 import { ChatPromptTemplate } from "@langchain/core/prompts";
 import { StructuredOutputParser } from "@langchain/core/output_parsers";
 import { z } from "zod";
@@ -100,27 +99,17 @@ IMPORTANT: Your fact MUST be completely different from any previously generated 
 {format_instructions}`],
 ]);
 
-// Azure OpenAI Configuration
-// const model = new AzureChatOpenAI({
-//   azureOpenAIApiKey: process.env.AZURE_OPENAI_API_KEY,
-//   azureOpenAIApiInstanceName: process.env.AZURE_OPENAI_API_INSTANCE_NAME,
-//   azureOpenAIApiDeploymentName: process.env.AZURE_OPENAI_API_DEPLOYMENT_NAME,
-//   azureOpenAIApiVersion: process.env.AZURE_OPENAI_API_VERSION || "2024-08-01-preview",
-//   modelName: process.env.AZURE_OPENAI_MODEL || "gpt-4.1-mini",
-//   temperature: Number(process.env.AZURE_OPENAI_TEMPERATURE) || 0.8,
-//   modelKwargs: {
-//     seed: generateRandomSeed(),
-//   }
-// });
+const modelName = process.env.OPENAI_MODEL || "gpt-6-luna";
+const isLuna = modelName === "gpt-6-luna" || modelName.startsWith("gpt-6-luna-");
 
-// OpenAI Configuration
 const model = new ChatOpenAI({
   apiKey: process.env.OPENAI_API_KEY,
-  modelName: process.env.OPENAI_MODEL || "gpt-4.1-mini",
+  modelName,
   temperature: Number(process.env.OPENAI_TEMPERATURE) || 0.8,
-  modelKwargs: {
-    seed: generateRandomSeed(),
-  }
+  // Luna accepts custom temperature with reasoning off. Don't send the legacy seed.
+  ...(isLuna
+    ? { reasoning: { effort: "none" as const } }
+    : { modelKwargs: { seed: generateRandomSeed() } }),
 });
 
 export async function generateSingleFact(
